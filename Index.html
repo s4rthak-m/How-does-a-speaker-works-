@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+
+<html>
+<head>
+
+  
+  <meta charset="UTF-8">
+  <title>How a Speaker Produces Sound!??</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      margin: 20px;
+      background: #f2f2f2;
+      color: #111;
+    }
+
+    p {
+      max-width: 620px;
+    }
+
+
+    
+#stage {
+      width: 600px;
+      height: 220px;
+      background: white;
+      border: 2px solid black;
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+  #speakerBox {
+      width: 90px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid #ccc;
+      margin-right: 15px;
+    }
+    
+
+     #magnet {
+      width: 28px;
+      height: 55px;
+      background: #444;
+    }
+
+    #cone {
+      width: 0;
+      height: 0;
+      border-top: 45px solid transparent;
+      border-bottom: 45px solid transparent;
+      border-right: 32px solid #222;
+      position: relative;
+      left: 0px;
+    }
+
+    
+    #waveArea {
+      width: 470px;
+      height: 200px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #midLine {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 1px dashed gray;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #1a53ff;
+      border-radius: 50%;
+      position: relative;
+      top: 0px;
+    }
+
+
+    
+        button {
+        margin-top: 8px;
+      padding: 4px 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>How a Speaker Produces Sound!??</h1>
+
+  <h2>Basic Definition is-</h2>
+  <p>
+    A speaker turns electricity into sound. In the speaker, there is a
+    magnet(permanent mostly), a coil of wire(electromagnet), and a thin cone. When the electric current goes
+    through the coil, the magnet pushes and pulls the cone up and down.
+    The moving cone pushes the nearby air and creates some sound waves that travel to
+    your ears.
+  </p>
+
+
+  
+  <h2>Volume and Wave Amplitude</h2>
+  
+  <p>
+    When you increase the <b>volume</b>, the speaker cone moves more back
+    and forth, making the wave comming out taller. The height of a wave from its center
+    line is called its an  <b>amplitude</b>.
+  </p>
+
+  Volume: <span id="volText">50</span>%<br>
+  <input type="range" id="volSlider" min="0" max="100" value="50" oninput="showWave()">
+    <br><br>
+
+  
+  Speed / Frequency: <span id="freqText">4</span><br>
+  <input type="range" id="freqSlider" min="1" max="10" value="4" oninput="showWave()">
+     <br>
+
+
+  
+   <button id="playBtn" onclick="startStop()">Pause</button>
+  <div id="stage">
+    <div id="speakerBox">
+      <div id="magnet"></div>
+        <div id="cone"></div>
+               </div>
+
+    
+  <div id="waveArea">
+      <div id="midLine"></div>
+    </div>
+      </div>
+
+  <p>
+    Wave Amplitude (height from center): <span id="ampText">50</span> px
+    (<span id="loudText">Medium</span>)
+  </p>
+
+    <script>
+    
+      var waveArea = document.getElementById("waveArea");
+    var cone = document.getElementById("cone");
+     var volSlider = document.getElementById("volSlider");
+     var freqSlider = document.getElementById("freqSlider");
+     var volText = document.getElementById("volText");
+     var freqText = document.getElementById("freqText");
+    var ampText = document.getElementById("ampText");
+      var loudText = document.getElementById("loudText");
+    var playBtn = document.getElementById("playBtn");
+    var dots = [];
+    var step = 0;
+    var running = true;
+
+    
+    for (var i = 0; i < 32; i++) {
+      var d = document.createElement("div");
+      d.className = "dot";
+      waveArea.appendChild(d);
+      dots.push(d);
+    }
+
+    
+
+    function showWave() {
+      var vol = Number(volSlider.value);
+      var freq = Number(freqSlider.value);
+
+      volText.innerHTML = vol;
+      freqText.innerHTML = freq;
+      ampText.innerHTML = vol;
+
+      
+      if (vol == 0) {
+        loudText.innerHTML = "Silent";
+      } else if (vol < 35) {
+        loudText.innerHTML = "Quiet";
+      } else if (vol < 75) {
+        loudText.innerHTML = "Medium";
+      } else {
+        loudText.innerHTML = "Loud";
+      }
+ 
+        var coneMove = Math.sin(step * freq * 0.15) * (vol * 0.12);
+      cone.style.left = coneMove + "px";
+ 
+         for (var i = 0; i < dots.length; i++) {
+        var height = Math.sin((i - step) * freq * 0.15) * (vol * 0.85);
+        dots[i].style.top = -height + "px";
+  }
+      
+}
+
+    
+    function startStop() {
+      if (running) {
+        running = false;
+        playBtn.innerHTML = "Play";
+      } else {
+        running = true;
+        playBtn.innerHTML = "Pause";
+      }
+    }
+
+    
+
+    setInterval(function () {
+      if (running) {
+        step = step + 1;
+        showWave();
+      }
+    }, 90);
+
+    showWave();
+
+
+    
+</script>
+</body>
+  
+
+
+  
+ </html>
+
+
+
