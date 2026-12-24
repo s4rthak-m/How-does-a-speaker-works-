@@ -91,6 +91,52 @@
         margin-top: 8px;
       padding: 4px 10px;
     }
+
+    #coilStage {
+      width: 600px;
+      height: 190px;
+      background: white;
+      border: 2px solid black;
+      position: relative;
+      margin-top: 12px;
+    }
+
+   #permMag {
+      width: 95px;
+      height: 75px;
+      background: #c9302c;
+      color: white;
+      position: absolute;
+      left: 30px;
+      top: 40px;
+      text-align: center;
+      padding-top: 35px;
+      font-weight: bold;
+    }
+
+     #coilBox {
+      width: 90px;
+      height: 52px;
+      background: #777;
+      color: white;
+      position: absolute;
+      left: 180px;
+      top: 60px;
+      text-align: center;
+      padding-top: 18px;
+      font-weight: bold;
+    }
+
+    #conePart {
+      width: 0;
+      height: 0;
+      border-top: 65px solid transparent;
+      border-bottom: 65px solid transparent;
+      border-right: 55px solid #222;
+      position: absolute;
+      left: 270px;
+      top: 30px;
+    }
   </style>
 </head>
 <body>
@@ -145,13 +191,35 @@
     (<span id="loudText">Medium</span>)
   </p>
 
-    <script>
+  <br>
+  <h2>How the Magnet and Coil Moves the Cone</h2>
+  <p>
+    Inside the speaker, the coil becomes a magnet only when some electricity passes through it.
+    If you change the direction of current given, the poles of coil will flips from N to S.
+    Same poles push each other away and opposite poles pull each other. Click below buttons to see.
+  </p>
+
+  <button onclick="giveCurrent('plus')">+ Current (Push)</button>
+  <button onclick="giveCurrent('off')">No Current</button>
+  <button onclick="giveCurrent('minus')">- Current (Pull)</button>
+    <button id="acBtn" onclick="toggleAC()">Start AC Current</button>
+
+  <div id="coilStage">
+    <div id="permMag">Magnet (N)</div>
+    <div id="coilBox">Coil: OFF</div>
+      <div id="conePart"></div>
+  </div>
+
+  <p id="coilStatus">Right now there is no current, so the coil and cone are sitting still in center.</p>
+
+     <script>
     
       var waveArea = document.getElementById("waveArea");
     var cone = document.getElementById("cone");
      var volSlider = document.getElementById("volSlider");
      var freqSlider = document.getElementById("freqSlider");
      var volText = document.getElementById("volText");
+      
      var freqText = document.getElementById("freqText");
     var ampText = document.getElementById("ampText");
       var loudText = document.getElementById("loudText");
@@ -222,6 +290,70 @@
     showWave();
 
 
+    var coilBox = document.getElementById("coilBox");
+    var conePart = document.getElementById("conePart");
+    var coilStatus = document.getElementById("coilStatus");
+    var acBtn = document.getElementById("acBtn");
+    var acOn = false;
+    var acSide = 0;
+
+     function giveCurrent(dir) {
+      acOn = false;
+      acBtn.innerHTML = "Start AC Current";
+
+      if (dir == "plus") {
+        coilBox.style.left = "225px";
+        conePart.style.left = "315px";
+        coilBox.style.background = "#d9534f";
+        coilBox.innerHTML = "Coil: N";
+        coilStatus.innerHTML = "Positive current makes coil face North. N and N repel so cone gets pushed forward!";
+        
+      } else if (dir == "minus") {
+        coilBox.style.left = "135px";
+        conePart.style.left = "225px";
+        coilBox.style.background = "#2b6cb0";
+        coilBox.innerHTML = "Coil: S";
+        coilStatus.innerHTML = "Negative current flips coil to South. N and S attract so cone gets pulled back!";
+      } else {
+        coilBox.style.left = "180px";
+        conePart.style.left = "270px";
+        coilBox.style.background = "#777";
+        coilBox.innerHTML = "Coil: OFF";
+        coilStatus.innerHTML = "No current means coil is not a magnet anymore, so cone stays in middle.";
+      }
+    }
+
+    function toggleAC() {
+      if (acOn == false) {
+        acOn = true;
+        acBtn.innerHTML = "Stop AC Current";
+      } else {
+        acOn = false;
+        acBtn.innerHTML = "Start AC Current";
+        giveCurrent("off");
+      }
+    }
+
+    setInterval(function () {
+      if (acOn == true) {
+        if (acSide == 0) {
+          coilBox.style.left = "225px";
+          conePart.style.left = "315px";
+          coilBox.style.background = "#d9534f";
+          coilBox.innerHTML = "Coil: N";
+          coilStatus.innerHTML = "AC current keeps flipping + and - fast, so cone vibrates back and forth to make sound!";
+          acSide = 1;
+        } else {
+          coilBox.style.left = "135px";
+          conePart.style.left = "225px";
+          coilBox.style.background = "#2b6cb0";
+          coilBox.innerHTML = "Coil: S";
+          coilStatus.innerHTML = "AC current keeps flipping + and - fast, so cone vibrates back and forth to make sound!";
+          acSide = 0;
+        }
+      }
+    }, 350);
+
     
 </script>
 </body>
@@ -230,6 +362,3 @@
 
   
  </html>
-
-
-
