@@ -137,6 +137,94 @@
       left: 270px;
       top: 30px;
     }
+
+
+    #soundBox {
+      width: 580px;
+      background: white;
+      border: 2px solid black;
+      padding: 15px;
+      margin-top: 10px;
+    }
+
+   #soundToggle {
+      background: #2b6cb0;
+      color: white;
+      border: 1px solid black;
+      padding: 6px 14px;
+    }
+
+     #pitchBar {
+      height: 18px;
+      width: 120px;
+      background: #1a53ff;
+      margin-top: 10px;
+    }
+
+    #boxStage {
+      width: 600px;
+      height: 180px;
+      background: white;
+      border: 2px solid black;
+      position: relative;
+      margin-top: 10px;
+    }
+
+   #woodBox {
+      width: 120px;
+      height: 120px;
+      background: #e6d5b8;
+      border: 4px solid #6b4f2a;
+      position: absolute;
+      left: 60px;
+      top: 26px;
+      display: none;
+    }
+
+    #driverSmall {
+      width: 0;
+      height: 0;
+      border-top: 40px solid transparent;
+      border-bottom: 40px solid transparent;
+      border-right: 30px solid #222;
+      position: absolute;
+      left: 180px;
+      top: 48px;
+    }
+
+     #frontWave {
+      position: absolute;
+      left: 225px;
+      top: 68px;
+      padding: 6px 10px;
+      background: #d9534f;
+      color: white;
+      font-weight: bold;
+    }
+
+    #backWave {
+      position: absolute;
+      left: 8px;
+      top: 68px;
+      padding: 6px 10px;
+      background: #2b6cb0;
+      color: white;
+      font-weight: bold;
+    }
+
+    #bassMeterOuter {
+      width: 300px;
+      height: 20px;
+      border: 2px solid black;
+      background: #eee;
+      margin-top: 8px;
+    }
+
+     #bassMeterFill {
+      width: 65px;
+      height: 20px;
+      background: #d9534f;
+    }
   </style>
 </head>
 <body>
@@ -211,6 +299,61 @@
   </div>
 
   <p id="coilStatus">Right now there is no current, so the coil and cone are sitting still in center.</p>
+
+
+  <br>
+  <h2>Test Real Sound on Your Own Speaker</h2>
+  <p>
+    When the speaker cone vibrates faster, the sound gets higher pitch (taken in Hz).
+    Also the shape of electric wave changes how the sound feels to the ears.
+    Click below start button, then move sliders to hear it from your device speaker.
+  </p>
+
+  <div id="soundBox">
+    <button id="soundToggle" onclick="playRealSound()">Start Sound</button>
+    <br><br>
+
+    Pitch (Frequency): <span id="pitchText">220</span> Hz (<span id="pitchType">Middle sound</span>)<br>
+    <input type="range" id="pitchSlider" min="80" max="800" value="220" oninput="updateRealSound()">
+     <br><br>
+
+    Speaker Volume: <span id="realVolText">25</span>%<br>
+    <input type="range" id="realVolSlider" min="0" max="100" value="25" oninput="updateRealSound()">
+    <br><br>
+
+    Wave Shape: <b id="shapeText">Sine (Smooth)</b><br>
+    <button onclick="changeWaveType('sine')">Sine</button>
+      <button onclick="changeWaveType('square')">Square</button>
+    <button onclick="changeWaveType('triangle')">Triangle</button>
+
+    <div id="pitchBar"></div>
+    <p id="soundMsg">Sound is off right now. Click Start Sound to hear it.</p>
+  </div>
+
+
+  <br>
+  <h2>Why Speakers Need a Box?? </h2>
+  <p>
+    When the front side of cone pushes air in forward (+), the back side pulls air from backward (-).
+    If there is no box, the back wave goes around the speaker and cancels out the front wave, mostly for low bass sound.
+    Putting speaker inside a closed box traps the back wave inside so bass remain loud and clear.
+  </p>
+
+  <button onclick="setBox('open')">No Box</button>
+    <button onclick="setBox('closed')">Closed Box</button>
+
+  <div id="boxStage">
+    <div id="woodBox"></div>
+    <div id="driverSmall"></div>
+    <div id="backWave">Back Wave (-)</div>
+      <div id="frontWave">Front Wave (+)</div>
+  </div>
+
+  <p>Bass Strength:</p>
+  <div id="bassMeterOuter">
+    <div id="bassMeterFill"></div>
+  </div>
+  <p id="boxMsg">No box now, Back wave gets mixe with front wave so bass gets weak.</p>
 
      <script>
     
@@ -353,6 +496,115 @@
         }
       }
     }, 350);
+
+
+    var pitchSlider = document.getElementById("pitchSlider");
+    var realVolSlider = document.getElementById("realVolSlider");
+     var pitchText = document.getElementById("pitchText");
+    var pitchType = document.getElementById("pitchType");
+    var realVolText = document.getElementById("realVolText");
+     var shapeText = document.getElementById("shapeText");
+    var soundToggle = document.getElementById("soundToggle");
+    var soundMsg = document.getElementById("soundMsg");
+    var pitchBar = document.getElementById("pitchBar");
+
+    var audioCtx = null;
+    var osc = null;
+    var gain = null;
+    var soundOn = false;
+    var waveShape = "sine";
+
+    function playRealSound() {
+      if (soundOn == false) {
+        if (audioCtx == null) {
+          audioCtx = new AudioContext();
+        }
+        osc = audioCtx.createOscillator();
+        gain = audioCtx.createGain();
+        osc.type = waveShape;
+        osc.frequency.value = Number(pitchSlider.value);
+        gain.gain.value = Number(realVolSlider.value) / 300;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+
+        soundOn = true;
+        soundToggle.innerHTML = "Stop Sound";
+        soundToggle.style.background = "#c9302c";
+        soundMsg.innerHTML = "Playing actual sound, Move the pitch,volume sliders to check.";
+      } else {
+        osc.stop();
+        soundOn = false;
+        soundToggle.innerHTML = "Start Sound";
+        soundToggle.style.background = "#2b6cb0";
+        soundMsg.innerHTML = "Sound stopped.";
+      }
+    }
+
+    function updateRealSound() {
+      var p = Number(pitchSlider.value);
+      var v = Number(realVolSlider.value);
+
+      pitchText.innerHTML = p;
+      realVolText.innerHTML = v;
+      pitchBar.style.width = (p / 2) + "px";
+
+      if (p < 180) {
+        pitchType.innerHTML = "Low / Bass sound";
+        pitchBar.style.background = "#2e7d32";
+      } else if (p < 450) {
+        pitchType.innerHTML = "Middle sound";
+        pitchBar.style.background = "#1a53ff";
+      } else {
+        pitchType.innerHTML = "High / Sharp sound";
+        pitchBar.style.background = "#c9302c";
+      }
+
+      if (soundOn == true) {
+        osc.frequency.value = p;
+        gain.gain.value = v / 300;
+      }
+    }
+
+    function changeWaveType(t) {
+      waveShape = t;
+
+      if (t == "sine") {
+        shapeText.innerHTML = "Sine (Smooth)";
+      } else if (t == "square") {
+        shapeText.innerHTML = "Square (Buzzy)";
+      } else {
+        shapeText.innerHTML = "Triangle (Soft)";
+      }
+
+      if (soundOn == true) {
+        osc.type = t;
+      }
+    }
+
+
+    var woodBox = document.getElementById("woodBox");
+    var backWave = document.getElementById("backWave");
+    var bassMeterFill = document.getElementById("bassMeterFill");
+    var boxMsg = document.getElementById("boxMsg");
+
+    function setBox(type) {
+      if (type == "open") {
+        woodBox.style.display = "none";
+        backWave.style.left = "8px";
+        backWave.innerHTML = "Back Wave (-)";
+        bassMeterFill.style.width = "65px";
+        bassMeterFill.style.background = "#d9534f";
+        boxMsg.innerHTML = "No box right now, Back wave mix with front wave so bass gets weak.";
+      } else {
+        woodBox.style.display = "block";
+        backWave.style.left = "72px";
+        backWave.innerHTML = "Trapped (-)";
+        bassMeterFill.style.width = "260px";
+        bassMeterFill.style.background = "#2e7d32";
+        boxMsg.innerHTML = "Closed box traps the back wave inside, Front wave is already strong and bass sounds full.";
+      }
+    }
 
     
 </script>
