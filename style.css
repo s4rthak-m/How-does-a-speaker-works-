@@ -1,0 +1,89 @@
+
+body { font-family: Tahoma, Arial, sans-serif;
+  max-width: 720px; margin: 0 auto;
+  padding: 28px 18px 70px 18px;
+  background-color: #eef4fa; color: #22303c; line-height: 1.6; }
+
+h1
+{
+  font-size: 30px; color: #1a365d; margin-bottom: 18px; font-weight: bold; }
+
+h2 { font-size: 20px; color: #274c77;
+  margin-top: 38px; margin-bottom: 10px; }
+
+p { max-width: 660px; font-size: 15px; color: #33475b; }
+b { color: #1a365d; }
+
+input[type="range"] { width: 270px; max-width: 100%; accent-color: #4a86c8;
+  cursor: pointer; margin-top: 5px; outline: none; }
+
+button { margin-top: 8px; margin-right: 6px; padding: 7px 14px; font-size: 14px;
+  background-color: #d6e6f5; color: #1a365d; border: none; outline: none;
+  border-radius: 6px; cursor: pointer; }
+button:hover { background-color: #bdd8f2; }
+
+
+#stage { width: 100%; max-width: 650px; box-sizing: border-box; height: 225px;
+  background-color: #ffffff; border: none; border-radius: 10px;
+  padding: 14px; margin-top: 12px; display: flex; align-items: center; }
+
+#speakerBox { width: 92px; height: 125px; border-right: 1px solid #dde8f3;
+  margin-right: 15px; display: flex; align-items: center; }
+
+#magnet { width: 28px; height: 56px; background-color: #6b7c93; border-radius: 3px; }
+#cone { border-right-color: #2c3e50; }
+
+#waveArea { flex: 1; width: auto; height: 195px; position: relative;
+  display: flex; align-items: center; justify-content: space-between; }
+
+#midLine { position: absolute; left: 0; right: 0; top: 50%;
+  border-top: 1px dashed #c5d6e6; }
+
+.dot { width: 8px; height: 8px; background-color: #4a86c8; border-radius: 50%;
+  position: relative; }
+
+
+#coilStage { width: 100%; max-width: 650px; box-sizing: border-box; height: 195px;
+  background-color: #ffffff; border: none; border-radius: 10px;
+  margin-top: 12px; position: relative; overflow: hidden; }
+
+#permMag { background-color: #c96464; border-radius: 6px; }
+#coilBox { border-radius: 6px; transition: left 0.15s; }
+#conePart { border-right-color: #2c3e50; transition: left 0.15s; }
+
+#coilStatus { background-color: #e2edf8; padding: 10px 14px; border-radius: 8px;
+  color: #1f3b57; }
+
+
+#soundBox { width: 100%; max-width: 650px; box-sizing: border-box;
+  background-color: #ffffff; border: none; border-radius: 10px;
+  padding: 18px; margin-top: 12px; }
+
+#soundToggle { background-color: #3b7cc4; color: #ffffff; border: none; outline: none;
+  padding: 8px 16px; border-radius: 6px; }
+#soundToggle:hover { background-color: #2e67a8; }
+
+#pitchBar { height: 16px; max-width: 100%; background-color: #4a86c8;
+  border-radius: 8px; margin-top: 12px; transition: width 0.15s; }
+
+#soundMsg { background-color: #eef4fa; padding: 8px 12px; border-radius: 6px;
+  margin-top: 12px; color: #2c3e50; }
+
+
+#boxStage { width: 100%; max-width: 650px; box-sizing: border-box; height: 185px;
+  background-color: #ffffff; border: none; border-radius: 10px;
+  margin-top: 12px; position: relative; overflow: hidden; }
+
+#woodBox { background-color: #ece4d5; border: 3px solid #bfa98a; border-radius: 6px; }
+#driverSmall { border-right-color: #2c3e50; }
+
+#frontWave { background-color: #4a86c8; border-radius: 6px; font-size: 13px; }
+#backWave { background-color: #82a8d1; border-radius: 6px; font-size: 13px;
+  transition: left 0.2s; }
+
+#bassMeterOuter { width: 100%; max-width: 300px; height: 18px; border: none;
+  border-radius: 10px; background-color: #d6e4f2; overflow: hidden; margin-top: 8px; }
+#bassMeterFill { height: 18px; border-radius: 10px; transition: width 0.2s; }
+
+#boxMsg { background-color: #e2edf8; padding: 10px 14px; border-radius: 8px;
+  color: #1f3b57; }
