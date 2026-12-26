@@ -225,8 +225,10 @@
       height: 20px;
       background: #d9534f;
     }
-</style>
- <link rel="stylesheet" href="./style.css?v=2">  
+  </style>
+  
+ <link rel="stylesheet" href="./style.css?v=2">
+
 </head>
 <body>
 
@@ -355,6 +357,56 @@
     <div id="bassMeterFill"></div>
   </div>
   <p id="boxMsg">No box now, Back wave gets mixe with front wave so bass gets weak.</p>
+
+
+  <br>
+  <h2>Big Speaker vs Small Speaker (Woofer and Tweeter)</h2>
+  <p>
+    Have you seen big speaker boxes have one big round speaker and one tiny speaker?
+    A big cone (woofer) is heavy so it pushes lots of air for deep bass, but it cant shake fast for high treble.
+    A tiny cone (tweeter) is light so it shakes fast for high notes, but cant make deep bass.
+    Try switching the speaker type and dragging frequency below.
+  </p>
+
+  <div id="driverCard">
+    <button id="btnWoofer" class="driverBtnActive" onclick="setDriverMode('woofer')">Big Woofer</button>
+      <button id="btnTweeter" onclick="setDriverMode('tweeter')">Small Tweeter</button>
+    <button id="btnBoth" onclick="setDriverMode('both')">Both (2-Way)</button>
+    <br><br>
+
+    Test Frequency: <b id="driverHzText">100</b> Hz (<span id="driverBandText">Deep Bass</span>)<br>
+    <input type="range" id="driverHzSlider" min="50" max="4000" step="50" value="100" oninput="updateDriverInfo()">
+
+    <svg id="driverSvg" viewBox="0 0 560 210">
+      <rect x="18" y="15" width="98" height="180" fill="#e2edf8" rx="6"></rect>
+
+      <g id="tweeterGroup" opacity="0.25">
+        <rect x="65" y="42" width="22" height="24" fill="#6b7c93"></rect>
+        <g id="tweeterCone">
+          <polygon points="87,44 114,32 114,76 87,64" fill="#2c3e50"></polygon>
+        </g>
+        <text x="24" y="58" font-size="11" fill="#22303c">Tweeter</text>
+      </g>
+
+      <g id="wooferGroup" opacity="1">
+        <rect x="52" y="116" width="35" height="44" fill="#6b7c93"></rect>
+        <g id="wooferCone">
+          <polygon points="87,118 122,86 122,190 87,158" fill="#2c3e50"></polygon>
+        </g>
+        <text x="24" y="142" font-size="11" fill="#22303c">Woofer</text>
+      </g>
+
+      <path id="wArc1" d="" fill="none" stroke="#4a86c8" stroke-width="4" stroke-linecap="round"></path>
+      <path id="wArc2" d="" fill="none" stroke="#4a86c8" stroke-width="4" stroke-linecap="round"></path>
+      <path id="wArc3" d="" fill="none" stroke="#4a86c8" stroke-width="4" stroke-linecap="round"></path>
+
+      <circle cx="515" cy="105" r="24" fill="#d6e6f5"></circle>
+      <text x="503" y="109" font-size="12" font-weight="bold" fill="#1a365d">Ear</text>
+      <text id="earHearText" x="476" y="146" font-size="12" font-weight="bold" fill="#2e7d32">Strong Bass!</text>
+    </svg>
+
+    <p id="driverWhyText">Big woofer moves far back and forth, pushing strong bass waves all the way to the ear.</p>
+  </div>
 
      <script>
     
@@ -606,6 +658,173 @@
         boxMsg.innerHTML = "Closed box traps the back wave inside, Front wave is already strong and bass sounds full.";
       }
     }
+
+
+    var driverMode = "woofer";
+    var driverHzSlider = document.getElementById("driverHzSlider");
+     var driverHzText = document.getElementById("driverHzText");
+    var driverBandText = document.getElementById("driverBandText");
+    var driverWhyText = document.getElementById("driverWhyText");
+    var wooferGroup = document.getElementById("wooferGroup");
+    var tweeterGroup = document.getElementById("tweeterGroup");
+    var wooferCone = document.getElementById("wooferCone");
+    var tweeterCone = document.getElementById("tweeterCone");
+    var earHearText = document.getElementById("earHearText");
+    var wArc1 = document.getElementById("wArc1");
+    var wArc2 = document.getElementById("wArc2");
+    var wArc3 = document.getElementById("wArc3");
+    var btnWoofer = document.getElementById("btnWoofer");
+    var btnTweeter = document.getElementById("btnTweeter");
+    var btnBoth = document.getElementById("btnBoth");
+
+    var driverPhase = 0;
+    var waveTravel = 0;
+    var activeSpeaker = "woofer";
+    var soundStrength = 1;
+    var waveColor = "#4a86c8";
+
+    function setDriverMode(mode) {
+      driverMode = mode;
+      btnWoofer.className = "";
+      btnTweeter.className = "";
+      btnBoth.className = "";
+
+      if (mode == "woofer") {
+        btnWoofer.className = "driverBtnActive";
+      } else if (mode == "tweeter") {
+        btnTweeter.className = "driverBtnActive";
+      } else {
+        btnBoth.className = "driverBtnActive";
+      }
+      updateDriverInfo();
+    }
+
+    function updateDriverInfo() {
+      var hz = Number(driverHzSlider.value);
+      driverHzText.innerHTML = hz;
+
+      if (hz < 450) {
+        driverBandText.innerHTML = "Deep Bass";
+      } else if (hz < 1600) {
+        driverBandText.innerHTML = "Middle / Vocals";
+      } else {
+        driverBandText.innerHTML = "High Treble";
+      }
+
+      if (driverMode == "woofer") {
+        wooferGroup.setAttribute("opacity", "1");
+        tweeterGroup.setAttribute("opacity", "0.25");
+        activeSpeaker = "woofer";
+
+        if (hz < 450) {
+          soundStrength = 1;
+          waveColor = "#4a86c8";
+          earHearText.textContent = "Strong Bass!";
+          earHearText.setAttribute("fill", "#2e7d32");
+          driverWhyText.innerHTML = "Big woofer moves far back and forth, pushing strong bass waves all the way to the ear.";
+        } else if (hz < 1600) {
+          soundStrength = 0.65;
+          waveColor = "#6b9ed4";
+          earHearText.textContent = "Okay Sound";
+          earHearText.setAttribute("fill", "#b45309");
+          driverWhyText.innerHTML = "Middle frequencies work fine on a woofer, though not as crisp as a smaller cone.";
+        } else {
+          soundStrength = 0.25;
+          waveColor = "#c96464";
+          earHearText.textContent = "Muffled!";
+          earHearText.setAttribute("fill", "#c9302c");
+          driverWhyText.innerHTML = "Heavy woofer cone cant shake fast enough for high treble, so waves die out early.";
+        }
+      } else if (driverMode == "tweeter") {
+        wooferGroup.setAttribute("opacity", "0.25");
+        tweeterGroup.setAttribute("opacity", "1");
+        activeSpeaker = "tweeter";
+
+        if (hz < 450) {
+          soundStrength = 0.2;
+          waveColor = "#c96464";
+          earHearText.textContent = "No Bass!";
+          earHearText.setAttribute("fill", "#c9302c");
+          driverWhyText.innerHTML = "Tiny tweeter cone cant push enough air for low bass, so the wave fades out right away.";
+        } else if (hz < 1600) {
+          soundStrength = 0.55;
+          waveColor = "#6b9ed4";
+          earHearText.textContent = "Thin Sound";
+          earHearText.setAttribute("fill", "#b45309");
+          driverWhyText.innerHTML = "Tweeter can play middle notes, but sounds a bit thin compared to a larger cone.";
+        } else {
+          soundStrength = 1;
+          waveColor = "#4a86c8";
+          earHearText.textContent = "Crisp Treble!";
+          earHearText.setAttribute("fill", "#2e7d32");
+          driverWhyText.innerHTML = "Light tiny tweeter shakes super fast, sending sharp high-frequency waves cleanly to the ear.";
+        }
+      } else {
+        wooferGroup.setAttribute("opacity", "1");
+        tweeterGroup.setAttribute("opacity", "1");
+        soundStrength = 1;
+        waveColor = "#4a86c8";
+
+        if (hz < 1200) {
+          activeSpeaker = "woofer";
+          earHearText.textContent = "Clean Bass!";
+          earHearText.setAttribute("fill", "#2e7d32");
+          driverWhyText.innerHTML = "Crossover sends low notes to the Big Woofer while the tweeter rests. Full, clear sound!";
+        } else {
+          activeSpeaker = "tweeter";
+          earHearText.textContent = "Clean Treble!";
+          earHearText.setAttribute("fill", "#2e7d32");
+          driverWhyText.innerHTML = "Crossover sends high notes to the Small Tweeter while the woofer rests. Sharp, clear sound!";
+        }
+      }
+    }
+
+    function makeArc(x, cy, r) {
+      return "M " + x + " " + (cy - r) + " Q " + (x + r * 0.65) + " " + cy + " " + x + " " + (cy + r);
+    }
+
+    function animateDrivers() {
+      var hz = Number(driverHzSlider.value);
+      var speed = 0.08 + (hz / 4000) * 0.45;
+      driverPhase = driverPhase + speed;
+      waveTravel = waveTravel + (1.4 + (hz / 4000) * 2.5);
+      if (waveTravel > 320) {
+        waveTravel = 0;
+      }
+
+      var wobble = Math.sin(driverPhase);
+
+      if (activeSpeaker == "woofer") {
+        var wMove = wobble * (10 * soundStrength);
+        wooferCone.setAttribute("transform", "translate(" + wMove + ", 0)");
+        tweeterCone.setAttribute("transform", "translate(0, 0)");
+      } else {
+        var tMove = wobble * (5 * soundStrength);
+        tweeterCone.setAttribute("transform", "translate(" + tMove + ", 0)");
+        wooferCone.setAttribute("transform", "translate(0, 0)");
+      }
+
+      var startY = activeSpeaker == "woofer" ? 138 : 54;
+      var maxDist = 110 + soundStrength * 230;
+      var arcs = [wArc1, wArc2, wArc3];
+
+      for (var i = 0; i < 3; i++) {
+        var d = (waveTravel + i * 105) % 320;
+        var xPos = 135 + d;
+        var radius = 18 + d * 0.22;
+        var fade = 1 - (d / maxDist);
+        if (fade < 0) fade = 0;
+
+        arcs[i].setAttribute("d", makeArc(xPos, startY, radius));
+        arcs[i].setAttribute("stroke", waveColor);
+        arcs[i].setAttribute("opacity", (fade * soundStrength).toFixed(2));
+      }
+
+      requestAnimationFrame(animateDrivers);
+    }
+
+    updateDriverInfo();
+    animateDrivers();
 
     
 </script>
