@@ -435,6 +435,76 @@
     <p id="airNote">See, the crowded bands (compressions) move left to right from speaker to the ear.</p>
   </div>
 
+
+
+  <br>
+  <h2>SUMMARY-</h2>
+   <p>
+    So from a song on your phone to the sound you LISTEN, everything happens in some quick steps
+    in a single second. Click each step below to see how it works together.
+  </p>
+
+  <div id="chainCard">
+    <button id="st1" class="driverBtnActive" onclick="showStep(1)">1. Audio Signal</button>
+       <button id="st2" onclick="showStep(2)">2. Voice Coil</button>
+    <button id="st3" onclick="showStep(3)">3. Cone Moves</button>
+     <button id="st4" onclick="showStep(4)">4. Air Waves</button>
+      <button id="st5" onclick="showStep(5)">5. Your Ear</button>
+
+     
+     <p id="chainInfo">
+      Step 1: Your phone or laptop sends a fast changing AC electrical signal to the speaker wires.
+      Louder music means more voltage, and higher notes mean faster changes.
+    </p>
+  </div>
+
+
+
+  <br>
+  <h2>Quick Quiz - Test What You Learned</h2>
+  <p>
+    Try answering these 4 questions from what you tested above. You can change your answer anytime if you misclick.
+  </p>
+
+    <div id="quizCard">
+     <div class="qRow">
+      <b>1. When you increase the volume, what happens to the wave amplitude??</b><br>
+      <button onclick="pickQ1('tall')">It gets taller</button>
+        <button onclick="pickQ1('short')">It gets shorter</button>
+       <button onclick="pickQ1('same')">Stays same</button>
+      <p id="q1Msg"></p>
+    </div>
+
+     
+     <div class="qRow">
+      <b>2. Why does a speaker need AC current instead of steady DC current??</b><br>
+       <button onclick="pickQ2('flip')">So the coil poles flip and cone vibrates back and forth</button>
+      <button onclick="pickQ2('battery')">To save battery life</button>
+        <button onclick="pickQ2('hot')">To heat up the copper wire</button>
+      <p id="q2Msg"></p>
+    </div>
+
+    <div class="qRow">
+      <b>3. What happens to deep bass if you run a speaker with no box??</b><br>
+        <button onclick="pickQ3('cancel')">Back wave wraps around and cancels the front wave</button>
+      <button onclick="pickQ3('louder')">Bass gets twice as loud</button>
+       <button onclick="pickQ3('treble')">It turns into high treble</button>
+      <p id="q3Msg"></p>
+    </div>
+
+     <div class="qRow">
+      <b>4. Do air particles travel all the way from speaker to your ear??</b><br>
+      <button onclick="pickQ4('yes')">Yes, like wind from a fan</button>
+         <button onclick="pickQ4('no')">No, they just bump neighbors and shake in place</button>
+      <p id="q4Msg"></p>
+    </div>
+
+
+    <p id="scoreLine">Your Score: <b id="scoreNum">0</b> / 4</p>
+     <p id="finalMsg"></p>
+      <button onclick="resetQuiz()">Reset Quiz</button>
+  </div>
+
      <script>
     
       var waveArea = document.getElementById("waveArea");
@@ -905,9 +975,9 @@
             airParticles[i].el.setAttribute("r", 4);
           }
         }
-      }
-    }
-
+       }
+       }
+ 
     function toggleAirSlow() {
       if (airSlowOn == false) {
         airSlowOn = true;
@@ -938,6 +1008,132 @@
     }
 
     animateAir();
+
+
+
+    var chainInfo = document.getElementById("chainInfo");
+     var st1 = document.getElementById("st1");
+    var st2 = document.getElementById("st2");
+     var st3 = document.getElementById("st3");
+    var st4 = document.getElementById("st4");
+      var st5 = document.getElementById("st5");
+
+    function showStep(n) {
+      st1.className = "";
+       st2.className = "";
+      st3.className = "";
+      st4.className = "";
+       st5.className = "";
+
+      if (n == 1) {
+        st1.className = "driverBtnActive";
+        chainInfo.innerHTML = "Step 1: Your phone or laptop sends a fast changing AC signal to the speaker wires. Louder music means more voltage, and higher notes mean faster changes.";
+      } else if (n == 2) {
+         st2.className = "driverBtnActive";
+        chainInfo.innerHTML = "Step 2: That AC current goes into the copper coil, turning it into an electromagnet whose N and S poles flip back and front.";
+      } else if (n == 3) {
+        st3.className = "driverBtnActive";
+         chainInfo.innerHTML = "Step 3: The permanent magnet pushes and pulls the voice coil, which makes the speaker cone vibrate inside the box (woofer -> bass, tweeter -> treble).";
+      } else if (n == 4) {
+        st4.className = "driverBtnActive";
+        chainInfo.innerHTML = "Step 4: The vibrating cone moves nearby air particles into compressions and rarefactions that travel across the room.";
+      } else {
+         st5.className = "driverBtnActive";
+        chainInfo.innerHTML = "Step 5: The pressure waves hit your eardrum and make it vibrate at the same speed, and your brain hears it as music or voice..";
+      }
+    }
+
+
+
+      var q1Msg = document.getElementById("q1Msg");
+    var q2Msg = document.getElementById("q2Msg");
+     var q3Msg = document.getElementById("q3Msg");
+    var q4Msg = document.getElementById("q4Msg");
+     var scoreNum = document.getElementById("scoreNum");
+    var finalMsg = document.getElementById("finalMsg");
+
+    var q1Right = 0;
+     var q2Right = 0;
+    var q3Right = 0;
+      var q4Right = 0;
+
+    function updateQuizScore() {
+      var total = q1Right + q2Right + q3Right + q4Right;
+      scoreNum.innerHTML = total;
+
+      if (total == 4) {
+        finalMsg.innerHTML = "4/4, you got everything right, now you know how speakers works, Congo-.";
+      } else if (total >= 2) {
+         finalMsg.innerHTML = "Good try, you can click again on the wrong ones to fix score.";
+      } else {
+        finalMsg.innerHTML = "";
+      }
+    }
+
+     function pickQ1(ans) {
+      if (ans == "tall") {
+        q1Right = 1;
+         q1Msg.innerHTML = "Correct, more volume makes the wave amplitude taller.";
+        q1Msg.style.color = "#2e7d32";
+      } else {
+        q1Right = 0;
+        q1Msg.innerHTML = "No, higher volume pushes the cone further so wave are taller.";
+         q1Msg.style.color = "#c9302c";
+       }
+      updateQuizScore();
+    }
+
+    function pickQ2(ans) {
+      if (ans == "flip") {
+        q2Right = 1;
+        q2Msg.innerHTML = "Correct, AC flips the poles so the cone keeps vibrating back and front.";
+         q2Msg.style.color = "#2e7d32";
+      } else {
+        q2Right = 0;
+         q2Msg.innerHTML = "Wrong, steady DC only holds cone in one spot without making sound.";
+        q2Msg.style.color = "#c9302c";
+      }
+      updateQuizScore();
+    }
+
+     function pickQ3(ans) {
+      if (ans == "cancel") {
+        q3Right = 1;
+        q3Msg.innerHTML = "Correct, without the box, the back wave cancel out the front wave.";
+        q3Msg.style.color = "#2e7d32";
+      } else {
+        q3Right = 0;
+         q3Msg.innerHTML = "Wrong, a closed box is needed to trap the back wave, then the bass stays strong.";
+        q3Msg.style.color = "#c9302c";
+      }
+      updateQuizScore();
+    }
+
+    function pickQ4(ans) {
+      if (ans == "no") {
+        q4Right = 1;
+         q4Msg.innerHTML = "Correct, only the wave energy travels, each particle only shakes at place.";
+        q4Msg.style.color = "#2e7d32";
+      } else {
+        q4Right = 0;
+        q4Msg.innerHTML = "Nope, scroll up and highlight one air dot to see it stays near the dotted line.";
+         q4Msg.style.color = "#c9302c";
+      }
+      updateQuizScore();
+    }
+
+     function resetQuiz() {
+      q1Right = 0;
+       q2Right = 0;
+      q3Right = 0;
+      q4Right = 0;
+       scoreNum.innerHTML = 0;
+      q1Msg.innerHTML = "";
+       q2Msg.innerHTML = "";
+      q3Msg.innerHTML = "";
+       q4Msg.innerHTML = "";
+      finalMsg.innerHTML = "";
+    }
 
     
 </script>
