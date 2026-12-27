@@ -408,6 +408,33 @@
     <p id="driverWhyText">Big woofer moves far back and forth, pushing strong bass waves all the way to the ear.</p>
   </div>
 
+
+  <br>
+  <h2>How does sound travel through the air ?</h2>
+  <p>
+    Most people thinks a speaker just blows some air across the room like fan,
+    but acutually the air particles stay in almost the same spot. When the cone moves forward,
+    the air particles nearby crowds together (<b>compression</b>), hits the next ones,
+    and then bounce back leaving a spread out gap (<b>rarefaction</b>).
+    Check below to highlight one particle and see it.
+  </p>
+
+  <div id="airCard">
+    <button id="airTrackBtn" onclick="toggleAirTrack()">Highlight one air particle</button>
+      <button id="airSlowBtn" onclick="toggleAirSlow()">Slow motion</button>
+    <br><br>
+
+    <svg id="airSvg" viewBox="0 0 560 150">
+      <rect id="airPiston" x="14" y="20" width="22" height="110" fill="#2c3e50" rx="4"></rect>
+      <line id="trackGuide" x1="255" y1="15" x2="255" y2="135" stroke="#c96464" stroke-width="2" stroke-dasharray="4,4" opacity="0"></line>
+      <g id="airDotsGroup"></g>
+      <circle cx="525" cy="75" r="22" fill="#d6e6f5"></circle>
+      <text x="513" y="79" font-size="12" font-weight="bold" fill="#1a365d">Ear</text>
+    </svg>
+
+    <p id="airNote">See, the crowded bands (compressions) move left to right from speaker to the ear.</p>
+  </div>
+
      <script>
     
       var waveArea = document.getElementById("waveArea");
@@ -825,6 +852,92 @@
 
     updateDriverInfo();
     animateDrivers();
+
+
+    var airDotsGroup = document.getElementById("airDotsGroup");
+    var airPiston = document.getElementById("airPiston");
+    var trackGuide = document.getElementById("trackGuide");
+    var airTrackBtn = document.getElementById("airTrackBtn");
+    var airSlowBtn = document.getElementById("airSlowBtn");
+    var airNote = document.getElementById("airNote");
+
+    var airParticles = [];
+    var airStep = 0;
+    var airTrackOn = false;
+    var airSlowOn = false;
+
+    for (var row = 0; row < 4; row++) {
+      for (var col = 0; col < 18; col++) {
+        var bx = 65 + col * 24;
+        var by = 32 + row * 28;
+        var circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", bx);
+        circle.setAttribute("cy", by);
+        circle.setAttribute("r", 4);
+        circle.setAttribute("fill", "#4a86c8");
+        airDotsGroup.appendChild(circle);
+
+        var isSpecial = (row == 1 && col == 8);
+        airParticles.push({ el: circle, baseX: bx, special: isSpecial });
+      }
+    }
+
+    function toggleAirTrack() {
+      if (airTrackOn == false) {
+        airTrackOn = true;
+        airTrackBtn.innerHTML = "Hide Particle Highlight";
+        trackGuide.setAttribute("opacity", "1");
+        airNote.innerHTML = "Watch the red dot, It only moves around the dotted line and never travels to ear.";
+      } else {
+        airTrackOn = false;
+        airTrackBtn.innerHTML = "Highlight One Air Particle";
+        trackGuide.setAttribute("opacity", "0");
+        airNote.innerHTML = "See, the crowded bands (compressions) move left to right from speaker to the ear.";
+      }
+
+      for (var i = 0; i < airParticles.length; i++) {
+        if (airParticles[i].special) {
+          if (airTrackOn) {
+            airParticles[i].el.setAttribute("fill", "#c96464");
+            airParticles[i].el.setAttribute("r", 6.5);
+          } else {
+            airParticles[i].el.setAttribute("fill", "#4a86c8");
+            airParticles[i].el.setAttribute("r", 4);
+          }
+        }
+      }
+    }
+
+    function toggleAirSlow() {
+      if (airSlowOn == false) {
+        airSlowOn = true;
+        airSlowBtn.innerHTML = "Normal Speed";
+      } else {
+        airSlowOn = false;
+        airSlowBtn.innerHTML = "Slow Motion";
+      }
+    }
+
+    function animateAir() {
+      if (airSlowOn) {
+        airStep = airStep + 0.035;
+      } else {
+        airStep = airStep + 0.11;
+      }
+
+      var pistonShift = Math.sin(airStep) * 10;
+      airPiston.setAttribute("x", 14 + pistonShift);
+
+      for (var i = 0; i < airParticles.length; i++) {
+        var p = airParticles[i];
+        var moveX = Math.sin(airStep - p.baseX * 0.026) * 11;
+        p.el.setAttribute("cx", p.baseX + moveX);
+      }
+
+      requestAnimationFrame(animateAir);
+    }
+
+    animateAir();
 
     
 </script>
