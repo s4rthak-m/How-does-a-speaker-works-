@@ -87,3 +87,18 @@ button:hover { background-color: #bdd8f2; }
 
 #boxMsg { background-color: #e2edf8; padding: 10px 14px; border-radius: 8px;
   color: #1f3b57; }
+  
+  
+
+#chainCard { width: 100%; max-width: 650px; box-sizing: border-box;
+  background-color: #ffffff; border: none; border-radius: 10px;
+  padding: 18px; margin-top: 12px; }
+#chainInfo { background-color: #eef4fa; padding: 12px 14px; border-radius: 6px;
+  margin-top: 14px; color: #1f3b57; }
+
+#quizCard { width: 100%; max-width: 650px; box-sizing: border-box; background-color: #ffffff;
+  border: none; border-radius: 10px; padding: 18px; margin-top: 12px; }
+
+.qRow { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #dde8f3; }
+#scoreLine { font-size: 16px; color: #1a365d; margin-top: 10px; }
+#finalMsg { color: #2e7d32; font-weight: bold; }
