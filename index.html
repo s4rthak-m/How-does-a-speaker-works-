@@ -7,227 +7,8 @@
   
   <meta charset="UTF-8">
   <title>How a Speaker Produces Sound!??</title>
-  <style>
-    body {
-      font-family: Tahoma, sans-serif;
-      margin: 20px;
-      background: #f2f2f2;
-      color: #111;
-    }
-
-    p {
-      max-width: 620px;
-    }
-
-
-    
-#stage {
-      width: 600px;
-      height: 220px;
-      background: white;
-      border: 2px solid black;
-      display: flex;
-      align-items: center;
-      padding: 10px;
-      margin-top: 10px;
-    }
-
-  #speakerBox {
-      width: 90px;
-      height: 120px;
-      display: flex;
-      align-items: center;
-      border-right: 1px solid #ccc;
-      margin-right: 15px;
-    }
-    
-
-     #magnet {
-      width: 28px;
-      height: 55px;
-      background: #444;
-    }
-
-    #cone {
-      width: 0;
-      height: 0;
-      border-top: 45px solid transparent;
-      border-bottom: 45px solid transparent;
-      border-right: 32px solid #222;
-      position: relative;
-      left: 0px;
-    }
-
-    
-    #waveArea {
-      width: 470px;
-      height: 200px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    #midLine {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      border-top: 1px dashed gray;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      background: #1a53ff;
-      border-radius: 50%;
-      position: relative;
-      top: 0px;
-    }
-
-
-    
-        button {
-        margin-top: 8px;
-      padding: 4px 10px;
-    }
-
-    #coilStage {
-      width: 600px;
-      height: 190px;
-      background: white;
-      border: 2px solid black;
-      position: relative;
-      margin-top: 12px;
-    }
-
-   #permMag {
-      width: 95px;
-      height: 75px;
-      background: #c9302c;
-      color: white;
-      position: absolute;
-      left: 30px;
-      top: 40px;
-      text-align: center;
-      padding-top: 35px;
-      font-weight: bold;
-    }
-
-     #coilBox {
-      width: 90px;
-      height: 52px;
-      background: #777;
-      color: white;
-      position: absolute;
-      left: 180px;
-      top: 60px;
-      text-align: center;
-      padding-top: 18px;
-      font-weight: bold;
-    }
-
-    #conePart {
-      width: 0;
-      height: 0;
-      border-top: 65px solid transparent;
-      border-bottom: 65px solid transparent;
-      border-right: 55px solid #222;
-      position: absolute;
-      left: 270px;
-      top: 30px;
-    }
-
-
-    #soundBox {
-      width: 580px;
-      background: white;
-      border: 2px solid black;
-      padding: 15px;
-      margin-top: 10px;
-    }
-
-   #soundToggle {
-      background: #2b6cb0;
-      color: white;
-      border: 1px solid black;
-      padding: 6px 14px;
-    }
-
-     #pitchBar {
-      height: 18px;
-      width: 120px;
-      background: #1a53ff;
-      margin-top: 10px;
-    }
-
-    #boxStage {
-      width: 600px;
-      height: 180px;
-      background: white;
-      border: 2px solid black;
-      position: relative;
-      margin-top: 10px;
-    }
-
-   #woodBox {
-      width: 120px;
-      height: 120px;
-      background: #e6d5b8;
-      border: 4px solid #6b4f2a;
-      position: absolute;
-      left: 60px;
-      top: 26px;
-      display: none;
-    }
-
-    #driverSmall {
-      width: 0;
-      height: 0;
-      border-top: 40px solid transparent;
-      border-bottom: 40px solid transparent;
-      border-right: 30px solid #222;
-      position: absolute;
-      left: 180px;
-      top: 48px;
-    }
-
-     #frontWave {
-      position: absolute;
-      left: 225px;
-      top: 68px;
-      padding: 6px 10px;
-      background: #d9534f;
-      color: white;
-      font-weight: bold;
-    }
-
-    #backWave {
-      position: absolute;
-      left: 8px;
-      top: 68px;
-      padding: 6px 10px;
-      background: #2b6cb0;
-      color: white;
-      font-weight: bold;
-    }
-
-    #bassMeterOuter {
-      width: 300px;
-      height: 20px;
-      border: 2px solid black;
-      background: #eee;
-      margin-top: 8px;
-    }
-
-     #bassMeterFill {
-      width: 65px;
-      height: 20px;
-      background: #d9534f;
-    }
-  </style>
   
- <link rel="stylesheet" href="./style.css?v=2">
+ <link rel="stylesheet" href="./style.css?v=3">
 
 </head>
 <body>
@@ -377,6 +158,12 @@
     Test Frequency: <b id="driverHzText">100</b> Hz (<span id="driverBandText">Deep Bass</span>)<br>
     <input type="range" id="driverHzSlider" min="50" max="4000" step="50" value="100" oninput="updateDriverInfo()">
 
+     <div id="splitBox">
+      Crossover Split Point: <b id="splitHzText">1200</b> Hz<br>
+      <input type="range" id="splitSlider" min="300" max="3500" step="100" value="1200" oninput="updateDriverInfo()">
+      <br><small>Below this goes to Woofer, above this goes to Tweeter. Try setting it too low or too high!</small>
+    </div>
+
     <svg id="driverSvg" viewBox="0 0 560 210">
       <rect x="18" y="15" width="98" height="180" fill="#e2edf8" rx="6"></rect>
 
@@ -469,33 +256,33 @@
     <div id="quizCard">
      <div class="qRow">
       <b>1. When you increase the volume, what happens to the wave amplitude??</b><br>
-      <button onclick="pickQ1('tall')">It gets taller</button>
-        <button onclick="pickQ1('short')">It gets shorter</button>
-       <button onclick="pickQ1('same')">Stays same</button>
+      <button onclick="pickQ1('tall', this)">It gets taller</button>
+        <button onclick="pickQ1('short', this)">It gets shorter</button>
+       <button onclick="pickQ1('same', this)">Stays same</button>
       <p id="q1Msg"></p>
     </div>
 
      
      <div class="qRow">
       <b>2. Why does a speaker need AC current instead of steady DC current??</b><br>
-       <button onclick="pickQ2('flip')">So the coil poles flip and cone vibrates back and forth</button>
-      <button onclick="pickQ2('battery')">To save battery life</button>
-        <button onclick="pickQ2('hot')">To heat up the copper wire</button>
+       <button onclick="pickQ2('flip', this)">So the coil poles flip and cone vibrates back and forth</button>
+      <button onclick="pickQ2('battery', this)">To save battery life</button>
+        <button onclick="pickQ2('hot', this)">To heat up the copper wire</button>
       <p id="q2Msg"></p>
     </div>
 
     <div class="qRow">
       <b>3. What happens to deep bass if you run a speaker with no box??</b><br>
-        <button onclick="pickQ3('cancel')">Back wave wraps around and cancels the front wave</button>
-      <button onclick="pickQ3('louder')">Bass gets twice as loud</button>
-       <button onclick="pickQ3('treble')">It turns into high treble</button>
+        <button onclick="pickQ3('cancel', this)">Back wave wraps around and cancels the front wave</button>
+      <button onclick="pickQ3('louder', this)">Bass gets twice as loud</button>
+       <button onclick="pickQ3('treble', this)">It turns into high treble</button>
       <p id="q3Msg"></p>
     </div>
 
      <div class="qRow">
       <b>4. Do air particles travel all the way from speaker to your ear??</b><br>
-      <button onclick="pickQ4('yes')">Yes, like wind from a fan</button>
-         <button onclick="pickQ4('no')">No, they just bump neighbors and shake in place</button>
+      <button onclick="pickQ4('yes', this)">Yes, like wind from a fan</button>
+         <button onclick="pickQ4('no', this)">No, they just bump neighbors and shake in place</button>
       <p id="q4Msg"></p>
     </div>
 
@@ -689,7 +476,7 @@
 
         soundOn = true;
         soundToggle.innerHTML = "Stop Sound";
-        soundToggle.style.background = "#c9302c";
+        soundToggle.className = "soundStopBtn";
         soundMsg.innerHTML = "Playing actual sound, Move the pitch,volume sliders to check.";
       } else {
         if (osc != null) {
@@ -703,7 +490,7 @@
 
         soundOn = false;
         soundToggle.innerHTML = "Start Sound";
-        soundToggle.style.background = "#2b6cb0";
+        soundToggle.className = "";
         soundMsg.innerHTML = "Sound stopped.";
       }
     }
@@ -729,10 +516,10 @@
 
       if (soundOn == true) {
         if (osc != null) {
-          osc.frequency.value = p;
+          osc.frequency.setTargetAtTime(p, audioCtx.currentTime, 0.02);
         }
          if (gain != null) {
-          gain.gain.value = v / 300;
+          gain.gain.setTargetAtTime(v / 300, audioCtx.currentTime, 0.02);
         }
       }
     }
@@ -754,6 +541,14 @@
         }
       }
     }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden == true) {
+         if (soundOn == true) {
+          playRealSound();
+        }
+      }
+    });
 
 
     var woodBox = document.getElementById("woodBox");
@@ -785,6 +580,9 @@
      var driverHzText = document.getElementById("driverHzText");
     var driverBandText = document.getElementById("driverBandText");
     var driverWhyText = document.getElementById("driverWhyText");
+    var splitBox = document.getElementById("splitBox");
+     var splitSlider = document.getElementById("splitSlider");
+    var splitHzText = document.getElementById("splitHzText");
     var wooferGroup = document.getElementById("wooferGroup");
     var tweeterGroup = document.getElementById("tweeterGroup");
     var wooferCone = document.getElementById("wooferCone");
@@ -811,17 +609,22 @@
 
       if (mode == "woofer") {
         btnWoofer.className = "driverBtnActive";
+        splitBox.style.display = "none";
       } else if (mode == "tweeter") {
         btnTweeter.className = "driverBtnActive";
+         splitBox.style.display = "none";
       } else {
         btnBoth.className = "driverBtnActive";
+        splitBox.style.display = "block";
       }
       updateDriverInfo();
     }
 
     function updateDriverInfo() {
       var hz = Number(driverHzSlider.value);
+       var splitHz = Number(splitSlider.value);
       driverHzText.innerHTML = hz;
+      splitHzText.innerHTML = splitHz;
 
       if (hz < 450) {
         driverBandText.innerHTML = "Deep Bass";
@@ -882,19 +685,49 @@
       } else {
         wooferGroup.setAttribute("opacity", "1");
         tweeterGroup.setAttribute("opacity", "1");
-        soundStrength = 1;
-        waveColor = "#4a86c8";
 
-        if (hz < 1200) {
+        if (hz < splitHz) {
           activeSpeaker = "woofer";
-          earHearText.textContent = "Clean Bass!";
-          earHearText.setAttribute("fill", "#2e7d32");
-          driverWhyText.innerHTML = "Crossover sends low notes to the Big Woofer while the tweeter rests. Full, clear sound!";
+          if (hz > 1800) {
+            soundStrength = 0.3;
+             waveColor = "#c96464";
+            earHearText.textContent = "Split Too High!";
+            earHearText.setAttribute("fill", "#c9302c");
+            driverWhyText.innerHTML = "Crossover split is too high! Heavy woofer is stuck playing " + hz + " Hz treble so it sounds muffled.";
+          } else if (hz >= 1200) {
+            soundStrength = 0.72;
+            waveColor = "#6b9ed4";
+            earHearText.textContent = "Okay Mid";
+             earHearText.setAttribute("fill", "#b45309");
+            driverWhyText.innerHTML = "Woofer is handling " + hz + " Hz mids. Works okay, try keeping split around 1000-1800 Hz.";
+          } else {
+            soundStrength = 1;
+            waveColor = "#4a86c8";
+            earHearText.textContent = "Clean Bass!";
+            earHearText.setAttribute("fill", "#2e7d32");
+            driverWhyText.innerHTML = "Crossover sends " + hz + " Hz to the Big Woofer while the tweeter rests. Full, clear sound!";
+          }
         } else {
           activeSpeaker = "tweeter";
-          earHearText.textContent = "Clean Treble!";
-          earHearText.setAttribute("fill", "#2e7d32");
-          driverWhyText.innerHTML = "Crossover sends high notes to the Small Tweeter while the woofer rests. Sharp, clear sound!";
+           if (hz < 700) {
+            soundStrength = 0.25;
+            waveColor = "#c96464";
+            earHearText.textContent = "Split Too Low!";
+            earHearText.setAttribute("fill", "#c9302c");
+            driverWhyText.innerHTML = "Crossover split is too low! Tiny tweeter is getting " + hz + " Hz bass which makes it weak and buzzy.";
+          } else if (hz < 1100) {
+            soundStrength = 0.65;
+             waveColor = "#6b9ed4";
+            earHearText.textContent = "Thin Mid";
+            earHearText.setAttribute("fill", "#b45309");
+            driverWhyText.innerHTML = "Tweeter is playing " + hz + " Hz lower mids, sounds a bit thin. Raise split slightly.";
+          } else {
+            soundStrength = 1;
+            waveColor = "#4a86c8";
+            earHearText.textContent = "Clean Treble!";
+            earHearText.setAttribute("fill", "#2e7d32");
+            driverWhyText.innerHTML = "Crossover sends " + hz + " Hz to the Small Tweeter while the woofer rests. Sharp, clear sound!";
+          }
         }
       }
     }
@@ -1080,6 +913,15 @@
     var q3Right = 0;
       var q4Right = 0;
 
+    function markQuizBtn(btn) {
+      if (btn == null) return;
+      var rowBtns = btn.parentNode.getElementsByTagName("button");
+       for (var i = 0; i < rowBtns.length; i++) {
+        rowBtns[i].className = "";
+      }
+      btn.className = "quizPicked";
+    }
+
     function updateQuizScore() {
       var total = q1Right + q2Right + q3Right + q4Right;
       scoreNum.innerHTML = total;
@@ -1093,7 +935,8 @@
       }
     }
 
-     function pickQ1(ans) {
+     function pickQ1(ans, btn) {
+      markQuizBtn(btn);
       if (ans == "tall") {
         q1Right = 1;
          q1Msg.innerHTML = "Correct, more volume makes the wave amplitude taller.";
@@ -1106,7 +949,8 @@
       updateQuizScore();
     }
 
-    function pickQ2(ans) {
+    function pickQ2(ans, btn) {
+       markQuizBtn(btn);
       if (ans == "flip") {
         q2Right = 1;
         q2Msg.innerHTML = "Correct, AC flips the poles so the cone keeps vibrating back and front.";
@@ -1119,7 +963,8 @@
       updateQuizScore();
     }
 
-     function pickQ3(ans) {
+     function pickQ3(ans, btn) {
+      markQuizBtn(btn);
       if (ans == "cancel") {
         q3Right = 1;
         q3Msg.innerHTML = "Correct, without the box, the back wave cancel out the front wave.";
@@ -1132,7 +977,8 @@
       updateQuizScore();
     }
 
-    function pickQ4(ans) {
+    function pickQ4(ans, btn) {
+       markQuizBtn(btn);
       if (ans == "no") {
         q4Right = 1;
          q4Msg.innerHTML = "Correct, only the wave energy travels, each particle only shakes at place.";
@@ -1156,6 +1002,11 @@
       q3Msg.innerHTML = "";
        q4Msg.innerHTML = "";
       finalMsg.innerHTML = "";
+
+      var allQBtns = document.getElementById("quizCard").getElementsByTagName("button");
+       for (var i = 0; i < allQBtns.length; i++) {
+        allQBtns[i].className = "";
+      }
     }
 
     
