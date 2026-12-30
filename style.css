@@ -102,3 +102,66 @@ button:hover { background-color: #bdd8f2; }
 .qRow { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #dde8f3; }
 #scoreLine { font-size: 16px; color: #1a365d; margin-top: 10px; }
 #finalMsg { color: #2e7d32; font-weight: bold; }
+
+
+ .driverBtnActive { background-color: #3b7cc4; color: #ffffff; }
+.driverBtnActive:hover
+{
+  background-color: #2e67a8; }
+
+#driverCard { width: 100%; max-width: 650px; box-sizing: border-box;
+  background-color: #ffffff; border: none; border-radius: 10px;
+   padding: 18px; margin-top: 12px; }
+
+ #driverSvg { width: 100%; height: auto; display: block;
+  background-color: #f6faff; border-radius: 8px; margin-top: 12px; }
+#driverWhyText { background-color: #eef4fa; padding: 10px 12px;
+  border-radius: 6px; margin-top: 12px; color: #1f3b57; }
+
+
+#airCard { width: 100%; max-width: 650px; box-sizing: border-box; background-color: #ffffff;
+  border: none; border-radius: 10px; padding: 18px; margin-top: 12px; }
+ #airSvg { width: 100%; height: auto; display: block; background-color: #f6faff;
+   border-radius: 8px; }
+#airNote { background-color: #eef4fa; padding: 10px 12px; border-radius: 6px;
+  margin-top: 12px; color: #1f3b57; }
+
+
+#cone { width: 0; height: 0; border-top: 45px solid transparent;
+  border-bottom: 45px solid transparent; border-right: 32px solid #2c3e50;
+   position: relative; left: 0px; }
+.dot { top: 0px; }
+
+ #permMag { width: 95px; height: 75px; color: white; position: absolute;
+  left: 30px; top: 40px; text-align: center; padding-top: 35px; font-weight: bold; }
+#coilBox { width: 90px; height: 52px; background-color: #777; color: white;
+   position: absolute; left: 180px; top: 60px; text-align: center;
+  padding-top: 18px; font-weight: bold; }
+ #conePart { width: 0; height: 0; border-top: 65px solid transparent;
+  border-bottom: 65px solid transparent; border-right: 55px solid #2c3e50;
+  position: absolute; left: 270px; top: 30px; }
+
+
+#woodBox { width: 120px; height: 120px; position: absolute; left: 60px;
+   top: 26px; display: none; }
+#driverSmall { width: 0; height: 0; border-top: 40px solid transparent;
+  border-bottom: 40px solid transparent; border-right: 30px solid #2c3e50;
+  position: absolute; left: 180px; top: 48px; }
+
+ #frontWave { position: absolute; left: 225px; top: 68px; padding: 6px 10px;
+  color: white; font-weight: bold; }
+#backWave { position: absolute; left: 8px; top: 68px; padding: 6px 10px;
+   color: white; font-weight: bold; }
+#bassMeterFill { width: 65px; background-color: #d9534f; }
+
+
+ #pitchBar { width: 27.5%; }
+
+#soundToggle.soundStopBtn { background-color: #c96464; color: #ffffff; }
+ #soundToggle.soundStopBtn:hover { background-color: #b34d4d; }
+
+  #splitBox { margin-top: 10px; padding: 10px 12px; background-color: #eef4fa;
+  border-radius: 6px; display: none; }
+
+.quizPicked { background-color: #3b7cc4; color: #ffffff; }
+ .quizPicked:hover { background-color: #2e67a8; }
