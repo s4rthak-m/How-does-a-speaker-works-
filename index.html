@@ -669,6 +669,15 @@
         if (audioCtx == null) {
           audioCtx = new AudioContext();
         }
+         if (audioCtx.state == "suspended") {
+          audioCtx.resume();
+        }
+
+        if (osc != null) {
+           osc.stop();
+          osc = null;
+        }
+
         osc = audioCtx.createOscillator();
         gain = audioCtx.createGain();
         osc.type = waveShape;
@@ -683,7 +692,15 @@
         soundToggle.style.background = "#c9302c";
         soundMsg.innerHTML = "Playing actual sound, Move the pitch,volume sliders to check.";
       } else {
-        osc.stop();
+        if (osc != null) {
+          osc.stop();
+           osc = null;
+        }
+         if (gain != null) {
+          gain.disconnect();
+          gain = null;
+        }
+
         soundOn = false;
         soundToggle.innerHTML = "Start Sound";
         soundToggle.style.background = "#2b6cb0";
@@ -697,7 +714,7 @@
 
       pitchText.innerHTML = p;
       realVolText.innerHTML = v;
-      pitchBar.style.width = (p / 2) + "px";
+       pitchBar.style.width = (p / 8) + "%";
 
       if (p < 180) {
         pitchType.innerHTML = "Low / Bass sound";
@@ -711,8 +728,12 @@
       }
 
       if (soundOn == true) {
-        osc.frequency.value = p;
-        gain.gain.value = v / 300;
+        if (osc != null) {
+          osc.frequency.value = p;
+        }
+         if (gain != null) {
+          gain.gain.value = v / 300;
+        }
       }
     }
 
@@ -728,7 +749,9 @@
       }
 
       if (soundOn == true) {
-        osc.type = t;
+         if (osc != null) {
+          osc.type = t;
+        }
       }
     }
 
