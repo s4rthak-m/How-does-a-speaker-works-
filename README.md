@@ -37,4 +37,4 @@ It is a interactive webpage that explains how a speaker turns electrical signals
 
 ## Live Demo
 
-https://s4rthak-m.github.io.
+https://s4rthak-m.github.io/How-does-a-speaker-works-/
